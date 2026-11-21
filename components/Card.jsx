@@ -127,6 +127,7 @@ export default function Card({ guest }) {
         <div className="book-wrap">
           <div className="book">
             <div className="inside" inert={!bookOpened}>
+              <div className="in-scroll">
               <header className="in-head">
                 <Sprig size="xs" />
                 <p className="bismillah">Dengan nama Allah, Yang Maha Pemurah lagi Maha Mengasihani</p>
@@ -143,6 +144,7 @@ export default function Card({ guest }) {
                 <button className="tile wide" onClick={() => openPanel('rsvp')}><Icon id="i-rsvp" /><span>RSVP</span></button>
               </div>
               <Band />
+              </div>
               <aside className={`sheet${panel ? ' open' : ''}`} aria-hidden={!panel} inert={!panel}>
                 <div className="sheet-bar">
                   <h3>{shown ? panels[shown].title : ''}</h3>

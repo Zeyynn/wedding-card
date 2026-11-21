@@ -14,7 +14,8 @@
   --f-display: var(--font-fraunces), Georgia, serif;
   --f-hand: var(--font-caveat), "Segoe Script", cursive;
   --f-body: var(--font-karla), system-ui, sans-serif;
-  --bw: min(90vw, 410px, calc(78dvh / 1.45));
+  --ratio: 1.78;
+  --bw: min(90vw, 410px, calc(88dvh / var(--ratio)));
   --ew: min(86vw, 380px);
   color-scheme: light;
 }
@@ -44,10 +45,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* sprig colors */
 .sprig { color: var(--leaf); fill: none; display: block; }
-.sprig .stem { stroke: var(--leaf); stroke-width: 2.4; stroke-linecap: round; fill: none; }
-.sprig .leaf { fill: var(--leaf); }
-.sprig .petal { fill: #fbf3df; stroke: var(--brown); stroke-width: 1; }
-.sprig .pistil { fill: var(--terra); }
+/* Not nested under .sprig: <symbol> content is matched in its own tree, not the <use> parent's. */
+.stem { stroke: var(--leaf); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.leaf { fill: var(--leaf); stroke: none; }
+.petal { fill: #fbf3df; stroke: var(--brown); stroke-width: 1; }
+.pistil { fill: var(--terra); stroke: none; }
 .sprig.xs { width: 34px; height: 46px; }
 .sprig.sm { width: 40px; height: 54px; }
 .sprig.lg { width: clamp(72px, 22vw, 100px); height: clamp(96px, 29vw, 134px); }
@@ -107,15 +109,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Book ---------- */
 .book-wrap { perspective: 1600px; }
-.book { position: relative; width: var(--bw); height: calc(var(--bw) * 1.45); filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); }
+.book { position: relative; width: var(--bw); height: calc(var(--bw) * var(--ratio)); filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); }
 .inside, .cover { position: absolute; inset: 0; }
 .inside {
   background-color: var(--paper);
   border: 1px solid var(--paper-d);
-  display: flex; flex-direction: column; overflow: hidden;
-  padding: 1.1rem 1rem .8rem; gap: .8rem;
+  overflow: hidden;
   text-align: center;
 }
+.in-scroll {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: .8rem;
+  padding: 1.1rem 1rem .8rem;
+}
+.in-scroll > * { flex-shrink: 0; }
 .in-head { display: grid; justify-items: center; gap: .35rem; }
 .bismillah { margin: 0; font-size: .62rem; letter-spacing: .06em; color: var(--ink-soft); max-width: 30ch; }
 .invite { margin: 0; font-size: .82rem; line-height: 1.4; max-width: 32ch; }
@@ -123,7 +130,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .in-head h2 { margin: .1rem 0 0; font-family: var(--f-hand); font-size: clamp(2.4rem, 12vw, 3.2rem); line-height: 1; color: var(--brown); font-weight: 700; }
 .in-head h2 i { font-style: normal; color: var(--terra); padding-inline: .1em; }
 .in-date { margin: 0; font-family: var(--f-display); font-style: italic; color: var(--ink-soft); font-size: .95rem; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: auto; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .5rem; }
+.in-scroll > .band { margin-top: auto; }
 .tile {
   display: grid; justify-items: center; align-content: center; gap: .3rem;
   padding: .8rem .4rem;

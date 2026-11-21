@@ -3,18 +3,18 @@
 
 export const config = {
   couple: {
-    bride: 'Aisyah',
-    groom: 'Irfan',
-    brideFull: 'Aisyah Humaira binti Ahmad',
-    groomFull: 'Muhammad Irfan bin Hasan',
+    bride: 'Nama Pengantin Perempuan',
+    groom: 'Nama Pengantin Lelaki',
+    brideFull: 'Pengantin Perempuan',
+    groomFull: 'Pengantin Lelaki',
   },
-  parents: ['Encik Ahmad bin Ismail', 'Puan Rohana binti Yusof'],
+  parents: ['Bapa Pengantin', 'Ibu Pengantin'],
 
   // Local time, Malaysia (+08:00)
   date: '2027-06-12T11:00:00+08:00',
   endTime: '2027-06-12T16:00:00+08:00',
   hijri: '6 Zulhijjah 1448H',
-  rsvpDeadline: '30 Mei 2027',
+  rsvpDeadline: 'Deadline RSVP',
 
   venue: {
     name: 'Dewan Seri Melati',
@@ -35,7 +35,7 @@ export const config = {
   gift: {
     bank: 'Maybank',
     account: '512345678901',
-    name: 'Aisyah Humaira binti Ahmad',
+    name: 'Pengantin Perempuan & Pengantin Lelaki',
   },
 
   // Put the mp3 in /public and set e.g. '/lagu.mp3'. null = no music button.
